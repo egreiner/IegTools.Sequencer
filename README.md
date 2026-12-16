@@ -6,11 +6,12 @@ IegTools.Sequencer provides a fluent interface for creating easy-to-read and ext
 eliminating the need for lengthy if-else statements.  
 
 The library is written in C# 12 and multi-targets
-- .NET Standard 2.0
-- .NET Standard 2.1
 - .NET 8.0
-- .NET 9.0
-- .NET 10.0
+- .NET Standard 2.0
+- removed .NET Standard 2.1 in v4.0.0
+- added .NET 9.0  in v4.0.0
+- added .NET 10.0 in v4.0.0
+- added .NET 11.0 in v4.0.0
 
 
 The library allows you to define:

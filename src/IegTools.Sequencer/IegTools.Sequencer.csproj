@@ -1,30 +1,24 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<TargetFrameworks>netstandard2.0;netstandard2.1;net8.0</TargetFrameworks>
+		<TargetFrameworks>net8.0;net9.0;net10.0;net11.0;netstandard2.0</TargetFrameworks>
 		<LangVersion>latest</LangVersion>
 
 		<RepositoryUrl>https://github.com/egreiner/IegTools.Sequencer</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/egreiner/IegTools.Sequencer</PackageProjectUrl>
-		<PackageReadme>https://github.com/egreiner/IegTools.Sequencer/blob/master/README.md</PackageReadme>
 		<PackageReadmeFile>docs\README.md</PackageReadmeFile>
 		<PackageLicenseFile>docs\LICENSE.txt</PackageLicenseFile>
 		<PackageIcon>docs\icon2.png</PackageIcon>
 		
 		<PackageId>IegTools.Sequencer</PackageId>
 		<Title>IegTools.Sequencer</Title>
-		<Version>3.3.0</Version>
+		<Version>4.0.0</Version>
         <PackageReleaseNotes>cleanup readme</PackageReleaseNotes>
 		
 		<Company>ieg Systems</Company>
 		<Authors>Ing. Ernst Greiner</Authors>
-		<Copyright>(c) 2026 ieg Systems - Ing. Ernst Greiner</Copyright>
+		<Copyright>(c) 2027 ieg Systems - Ing. Ernst Greiner</Copyright>
 
-		<Description>
-            IegTools.Sequencer provides a fluent interface for creating easy-to-read and extensible sequences,
-			eliminating the need for lengthy if-else statements.  
-            Predecessor of FluentSeq.  
-            Transaction-based architecture.  
-        </Description>
+		<Description>IegTools.Sequencer provides a fluent interface for creating easy-to-read and extensible sequences, eliminating the need for lengthy if-else statements. Predecessor of FluentSeq. Transaction-based architecture.</Description>
         
 		<PackageTags>sequence, sequencer, state-machine, state-engine, finite-state-machine, fsm, finite-state-automation, fsa</PackageTags>
 		
@@ -47,20 +41,20 @@
 	<ItemGroup>
 		<None Include="..\..\images\icon2.png">
 			<Pack>True</Pack>
-			<PackagePath>docs</PackagePath>
+			<PackagePath>docs\</PackagePath>
 			<Link>icon2.png</Link>
 		</None>
 
 		<None Include="..\..\README.md">
 			<Pack>true</Pack>
-			<PackagePath>docs</PackagePath>
+			<PackagePath>docs\</PackagePath>
 			<Link>README.md</Link>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</None>
 		
 		<None Include="..\..\LICENSE.txt">
 			<Pack>true</Pack>
-			<PackagePath>docs</PackagePath>
+			<PackagePath>docs\</PackagePath>
 			<Link>LICENSE.txt</Link>
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</None>
