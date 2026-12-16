@@ -10,7 +10,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		HelpfulInfos.md = HelpfulInfos.md
 		LICENSE.txt = LICENSE.txt
 		README.md = README.md
-		NuGet_Commands.txt = NuGet_Commands.txt
+		NuGet_Commands.md = NuGet_Commands.md
 	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UnitTests.Sequencer", "tests\UnitTests.Sequencer\UnitTests.Sequencer.csproj", "{DC3A838F-D3F6-49C3-AA09-4C948641F296}"

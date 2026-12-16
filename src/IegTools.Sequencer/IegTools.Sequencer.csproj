@@ -4,15 +4,17 @@
 		<LangVersion>latest</LangVersion>
 
 		<RepositoryUrl>https://github.com/egreiner/IegTools.Sequencer</RepositoryUrl>
+
+        <Title>IegTools.Sequencer</Title>
+        <Version>4.0.0</Version>
+
+        <PackageId>IegTools.Sequencer</PackageId>
+        <PackageReleaseNotes>cleanup readme, add/remove frameworks, minor package improvements</PackageReleaseNotes>
 		<PackageProjectUrl>https://github.com/egreiner/IegTools.Sequencer</PackageProjectUrl>
+
 		<PackageReadmeFile>docs\README.md</PackageReadmeFile>
 		<PackageLicenseFile>docs\LICENSE.txt</PackageLicenseFile>
 		<PackageIcon>docs\icon2.png</PackageIcon>
-		
-		<PackageId>IegTools.Sequencer</PackageId>
-		<Title>IegTools.Sequencer</Title>
-		<Version>4.0.0</Version>
-        <PackageReleaseNotes>cleanup readme</PackageReleaseNotes>
 		
 		<Company>ieg Systems</Company>
 		<Authors>Ing. Ernst Greiner</Authors>

@@ -3,8 +3,10 @@
 dotnet pack .\src\IegTools.Sequencer\IegTools.Sequencer.csproj --configuration Release
 dotnet pack .\src\IegTools.Sequencer\IegTools.Sequencer.csproj --include-symbols --configuration Release
 
-# push all created packages to local folder
-# https://docs.microsoft.com/en-us/nuget/reference/cli-reference/cli-ref-init 
+
+# Push all created packages to local folder
+
+https://docs.microsoft.com/en-us/nuget/reference/cli-reference/cli-ref-init 
 
 d:\nuget\nuget.exe init .\src\IegTools.Sequencer\bin\Release D:\NuGet
 
