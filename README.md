@@ -6,12 +6,8 @@ IegTools.Sequencer provides a fluent interface for creating easy-to-read and ext
 eliminating the need for lengthy if-else statements.  
 
 The library is written in C# 12 and multi-targets
-- .NET 8.0
+- .NET 8.0 - .NET 11.0
 - .NET Standard 2.0
-- removed .NET Standard 2.1 in v4.0.0
-- added .NET 9.0  in v4.0.0
-- added .NET 10.0 in v4.0.0
-- added .NET 11.0 in v4.0.0
 
 
 The library allows you to define:
@@ -21,7 +17,7 @@ The library allows you to define:
 - Invoke actions on specified states.  
 - Activate Debug Logging.  
 
-The Test coverage for .NET 8.0 is greater than 95%
+Test coverage is greater than 95%
 
 
 ### Build Status  
@@ -38,9 +34,8 @@ The Test coverage for .NET 8.0 is greater than 95%
 [Validation](#validation)  
 [Handler](#handler)  
 [SequenceBuilder Extensions](#sequencebuilder-extensions)  
-[Version Changes](#version-changes)  
-[Breaking Changes](#breaking-changes)  
-[Preview next Version v4.0](#preview-next-version-v4)  
+[Versions](#versions)  
+[Preview next Version v4.1](#preview-next-version-v41)  
 
 
 # Installation
@@ -307,8 +302,27 @@ For more examples take a look at the UnitTests.
 
 
 
-# Version Changes
+# Versions
+
+## v4.0.0.0
+### Breaking
+
+- removed support for .NET Standard 2.1
+
+### Changes
+
+- add support for .NET 9.0 - .NET 11.0
+- xunit.v3 v3.x -> v4.x
+- xunit.v3 v4.x -> Microsoft.Testing.Platform (MTP)
+
+
 ## v2.2 -> v3.0
+### Breaking
+
+- changed builder.SetLogger(...) to builder.ActivateDebugLogging(...)
+
+### Changes
+
 - new DefaultSequenceStates, a set of standard (string) states for a sequence  
 - new builder.SetOnStateChangedAction(...);  
 - changed builder.SetLogger(...) to builder.ActivateDebugLogging(...)  
@@ -325,15 +339,8 @@ For more examples take a look at the UnitTests.
 [Top 🠉](#table-of-contents)  
 
 
-# Breaking Changes
-## v2.2 -> v3.0
-- changed builder.SetLogger(...) to builder.ActivateDebugLogging(...)  
 
-[Top 🠉](#table-of-contents)  
-
-
-
-# Preview next Version v4
+# Preview next Version v4.1
 
 Removing the State-Tags (InitialStateTag and IgnoreTag) [State Tags 🠉](#state-tags)  
 
