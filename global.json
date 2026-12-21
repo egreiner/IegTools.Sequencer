@@ -3,8 +3,5 @@
     "version": "11.0.101",
     "rollForward": "latestMajor",
     "allowPrerelease": false
-  },
-  "test": {
-    "runner": "Microsoft.Testing.Platform"
   }
 }
