@@ -1,4 +1,4 @@
-name: run-tests-create-and-push-nuget-package
+name: Publish IegTools.Sequencer (old) to NuGet
 
 on:
   push:
@@ -10,40 +10,54 @@ env:
   PROJECT_PATH: 'src/IegTools.Sequencer/IegTools.Sequencer.csproj'
   PACKAGE_OUTPUT_DIRECTORY: ${{ github.workspace }}/output
   NUGET_SOURCE_URL: 'https://api.nuget.org/v3/index.json'
-  
+
 jobs:
-  build:
-
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        dotnet-version: [ '8.0.x' ]
-        os: [ubuntu-latest]
-
+  pack-and-push:
+    name: Publish IegTools.FluentSequencer to NuGet
+    runs-on: ubuntu-latest
+    
     steps:
-      - uses: actions/checkout@v3
-      - name: Setup .NET Core SDK ${{ matrix.dotnet-version }}
-        uses: actions/setup-dotnet@v2
-        with:
-          dotnet-version: ${{ matrix.dotnet-version }}
-      
-      - name: 'Install dependencies'
-        run: dotnet restore
-      
-      - name: 'Build project'
-        run: dotnet build --configuration Release --no-restore /p:TreatWarningsAsErrors=false
+      - uses: actions/checkout@v7
 
-      - name: 'Test project'
-        run: dotnet test --no-restore --verbosity normal
-      
-      - name: 'Get Version'
-        uses: bbonkr/get-version-action@v1.0.4
+      - name: Setup .NET SDKs
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+
+      - name: Get Version
+        uses: bbonkr/get-version-action@v1.3.1
         id: get_version
         with:
           project: ${{ env.PROJECT_PATH }}
-      
-      - name: 'Pack project'
-        run: dotnet pack ${{ env.PROJECT_PATH }} --no-restore --no-build --configuration Release -p:PackageVersion=${{ steps.get_version.outputs.version }} --output ${{ env.PACKAGE_OUTPUT_DIRECTORY }}
 
-      - name: 'Push package'
-        run: dotnet nuget push ${{ env.PACKAGE_OUTPUT_DIRECTORY }}/*.nupkg -k ${{ secrets.NUGET_OPEN_SOURCE }} -s ${{ env.NUGET_SOURCE_URL }} --skip-duplicate 
+      - name: Restore project
+        run: dotnet restore ${{ env.PROJECT_PATH }}
+
+      - name: Build project
+        run: |
+          dotnet build ${{ env.PROJECT_PATH }} \
+            --configuration Release \
+            --no-restore
+
+      - name: Test
+        run: dotnet test --configuration Release --no-build
+
+      - name: Pack project
+        run: |
+          dotnet pack ${{ env.PROJECT_PATH }} \
+          --configuration Release \
+          --no-build \
+          -p:PackageVersion=${{ steps.get_version.outputs.version }} \
+          --output ${{ env.PACKAGE_OUTPUT_DIRECTORY }}
+
+      - name: Push to NuGet
+        run: |
+          dotnet nuget push ${{ env.PACKAGE_OUTPUT_DIRECTORY }}/*.nupkg \
+          -k ${{ secrets.NUGET_OPEN_SOURCE }} \
+          -s ${{ env.NUGET_SOURCE_URL }} \
+          --skip-duplicate 
+          
