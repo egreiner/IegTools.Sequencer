@@ -312,8 +312,6 @@ For more examples take a look at the UnitTests.
 ### Changes
 
 - add support for .NET 9.0 - .NET 11.0
-- xunit.v3 v3.x -> v4.x
-- xunit.v3 v4.x -> Microsoft.Testing.Platform (MTP)
 
 
 ## v2.2 -> v3.0

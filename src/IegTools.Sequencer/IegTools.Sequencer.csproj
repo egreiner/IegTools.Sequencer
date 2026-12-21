@@ -17,9 +17,9 @@
         <PackageReleaseNotes>cleanup readme, add/remove frameworks, minor package improvements</PackageReleaseNotes>
 		<PackageProjectUrl>https://github.com/egreiner/IegTools.Sequencer</PackageProjectUrl>
 
-		<PackageReadmeFile>docs\README.md</PackageReadmeFile>
-		<PackageLicenseFile>docs\LICENSE.txt</PackageLicenseFile>
-		<PackageIcon>docs\icon2.png</PackageIcon>
+		<PackageReadmeFile>docs/README.md</PackageReadmeFile>
+		<PackageLicenseFile>docs/LICENSE.txt</PackageLicenseFile>
+		<PackageIcon>docs/icon2.png</PackageIcon>
 		
 		<Company>ieg Systems</Company>
 		<Authors>Ing. Ernst Greiner</Authors>
