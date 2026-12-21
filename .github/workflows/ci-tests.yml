@@ -1,30 +1,44 @@
-name: ci-run-tests
+name: run-tests
 
 on: [workflow_dispatch, push]
 
-jobs:
-  build:
+permissions:
+  contents: read
 
-    runs-on: ${{ matrix.os }}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
     strategy:
+      fail-fast: false
       matrix:
-        dotnet-version: [ '8.0.x', '9.0.x','10.0.x','11.0.x' ]
-        os: [ ubuntu-latest ]
+        framework:
+          - net8.0
+          - net9.0
+          - net10.0
+          - net11.0
+
+    name: Test ${{ matrix.framework }}
 
     steps:
-      - uses: actions/checkout@v3
-      - name: Setup .NET Core SDK ${{ matrix.dotnet-version }}
-        uses: actions/setup-dotnet@v2
-        with:
-          dotnet-version: ${{ matrix.dotnet-version }}
-      
-      - name: 'Install dependencies'
-        run: dotnet restore
-      
-      - name: 'Build project'
-        run: dotnet build --configuration Release --no-restore  /p:TreatWarningsAsErrors=false
-      
-      - name: 'Test project'
-        run: dotnet test --no-restore --verbosity normal 
+      - uses: actions/checkout@v6
 
-        
+      - name: Setup .NET SDKs
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+
+      - name: Check SDK
+        run: dotnet --version
+
+      - name: Test ${{ matrix.framework }}
+        run: |
+          dotnet test \
+          ./tests/UnitTests.Sequencer/UnitTests.Sequencer.csproj \
+          --configuration Release \
+          --verbosity normal \
+          --framework ${{ matrix.framework }}
