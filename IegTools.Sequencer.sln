@@ -22,6 +22,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "images", "images", "{E7BE9C
 		src\Ieg.Sequencer\Images\icon2.png = src\Ieg.Sequencer\Images\icon2.png
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "GitHubActions", "GitHubActions", "{0BC9F98B-D91B-4987-B24C-6B8B22846668}"
+	ProjectSection(SolutionItems) = preProject
+		.github\workflows\ci-tests.yml = .github\workflows\ci-tests.yml
+		.github\workflows\create-nuget-package.yaml = .github\workflows\create-nuget-package.yaml
+		.github\workflows\stryker-mutation-tests.yml = .github\workflows\stryker-mutation-tests.yml
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
