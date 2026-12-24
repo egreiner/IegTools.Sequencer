@@ -3,6 +3,7 @@
 		<TargetFrameworks>net8.0;net9.0;net10.0;net11.0;netstandard2.0</TargetFrameworks>
 		<LangVersion>latest</LangVersion>
         <NeutralLanguage>en</NeutralLanguage>
+        <IsPackable>true</IsPackable>
 
         <RepositoryType>git</RepositoryType>
 		<RepositoryUrl>https://github.com/egreiner/IegTools.Sequencer</RepositoryUrl>
@@ -10,8 +11,6 @@
 
         <Title>IegTools.Sequencer</Title>
         <Version>4.0.0-alpha1</Version>
-
-        <IsPackable>true</IsPackable>
 
         <PackageId>IegTools.Sequencer</PackageId>
         <PackageReleaseNotes>cleanup readme, add/remove frameworks, minor package improvements</PackageReleaseNotes>
@@ -54,4 +53,25 @@
 	<ItemGroup>
 	  <None Remove=".editorconfig" />
 	</ItemGroup>
+
+    <ItemGroup>
+        <Content Include="..\..\images\icon2.png">
+            <Pack>True</Pack>
+            <PackagePath>docs/</PackagePath>
+            <Link>icon2.png</Link>
+        </Content>
+
+        <Content Include="..\..\README.md">
+            <Pack>true</Pack>
+            <PackagePath>docs/</PackagePath>
+            <Link>README.md</Link>
+        </Content>
+
+        <Content Include="..\..\LICENSE.txt">
+            <Pack>true</Pack>
+            <PackagePath>docs/</PackagePath>
+            <Link>LICENSE.txt</Link>
+        </Content>
+    </ItemGroup>
+    
 </Project>

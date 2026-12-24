@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     
 env:
+  SOLUTION_PATH: 'IegTools.Sequencer.sln'
   PROJECT_PATH: 'src/IegTools.Sequencer/IegTools.Sequencer.csproj'
   PACKAGE_OUTPUT_DIRECTORY: ${{ github.workspace }}/output
   NUGET_SOURCE_URL: 'https://api.nuget.org/v3/index.json'
@@ -35,11 +36,11 @@ jobs:
           project: ${{ env.PROJECT_PATH }}
 
       - name: Restore project
-        run: dotnet restore ${{ env.PROJECT_PATH }}
+        run: dotnet restore ${{ env.SOLUTION_PATH }}
 
       - name: Build project
         run: |
-          dotnet build ${{ env.PROJECT_PATH }} \
+          dotnet build ${{ env.SOLUTION_PATH }} \
             --configuration Release \
             --no-restore
 
@@ -60,4 +61,3 @@ jobs:
           -k ${{ secrets.NUGET_OPEN_SOURCE }} \
           -s ${{ env.NUGET_SOURCE_URL }} \
           --skip-duplicate 
-          
