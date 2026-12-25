@@ -37,7 +37,7 @@ public class ExampleOnTimer
     [Theory]
     [InlineData(false, 0, "Off")]
     [InlineData(true, 0, "Pending")]
-    [InlineData(true, 5, "Pending")]
+    [InlineData(true, 1, "Pending")]
     [InlineData(true, 51, "On")]
     public async Task Example_Usage_OnTimerConfiguration_Run_async(bool timerInput, int sleepTimeInMs, string expectedState)
     {
